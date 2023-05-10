@@ -14,7 +14,7 @@ This documentation provides a guide to using the following functions to optimize
 
 <a name="optimize_training_window"></a>
 
-## Optimize Training Window
+### Optimize Training Window
 
 ```python
 def optimize_training_window(df, split_times, model_type='XGBoost'):
@@ -38,7 +38,7 @@ def optimize_training_window(df, split_times, model_type='XGBoost'):
 ```
 <a name="optimize_testing_window"></a>
 
-## Optimize Testing Window
+### Optimize Testing Window
 ```python
 def optimize_testing_window(df, split_times, training_window):
     """
@@ -61,7 +61,7 @@ def optimize_testing_window(df, split_times, training_window):
 ```
 <a name="optimize_numerical_features"></a>
 
-## Optimize Numerical Features
+### Optimize Numerical Features
 ```python
 def optimize_numerical_features(df, split_times, training_window, testing_window):
     """
@@ -86,7 +86,7 @@ def optimize_numerical_features(df, split_times, training_window, testing_window
 ```
 <a name="optimize_categorical_features"></a>
 
-## Optimize Categorical Features
+### Optimize Categorical Features
 ```python
 def optimize_categorical_features(df, split_times, training_window, testing_window, numerical_features, encoding):
     """
@@ -116,7 +116,7 @@ def optimize_categorical_features(df, split_times, training_window, testing_wind
 
 <a name="average_runtime_algorithm"></a>
 
-## Average Runtime Algorithm
+### Average Runtime Algorithm
 ```python
 def average_runtime_algorithm(train_df, user_df, n):
     """
@@ -140,7 +140,7 @@ def average_runtime_algorithm(train_df, user_df, n):
 ```
 <a name="optimize_recent_jobs"></a>
 
-## Optimize Recent Jobs
+### Optimize Recent Jobs
 ```python
 def optimize_recent_jobs(df, split_time, n_max):
     """
@@ -165,7 +165,7 @@ def optimize_recent_jobs(df, split_time, n_max):
 ```
 <a name="similar_jobs_algorithm"></a>
 
-## Similar Jobs Algorithm
+### Similar Jobs Algorithm
 ```python
 def similar_jobs_algorithm(train_df, user_jobs, job_row, n):
     """
@@ -195,7 +195,7 @@ def similar_jobs_algorithm(train_df, user_jobs, job_row, n):
 ```
 <a name="optimize_similar_jobs"></a>
 
-## Optimize Similar Jobs
+### Optimize Similar Jobs
 ```python
 def optimize_similar_jobs(df, split_time, n_max):
     """
