@@ -2,6 +2,7 @@
 
 This documentation provides a guide to using the following functions to manipulate data and select features for a machine learning model:
 
+## Table of Contents
 1. [Select Features](#1-select-features)
 2. [Group Data by Feature](#2-group-data-by-feature)
 3. [Split by Submit Time](#3-split-by-submit-time)
@@ -13,7 +14,7 @@ This documentation provides a guide to using the following functions to manipula
 
 <a name="1-select-features"></a>
 
-## Select Features
+### Select Features
 
 ```python
 def select_features(df: pd.DataFrame, features: List[str], hashed: bool = False, encodings: Optional[List[str]] = None) -> pd.DataFrame:
@@ -34,7 +35,7 @@ def select_features(df: pd.DataFrame, features: List[str], hashed: bool = False,
 ```
 <a name="2-group-data-by-feature"></a>
 
-## Group Data by Feature
+### Group Data by Feature
 ```python
 def group_data_by_feature(df: pd.DataFrame, feature: str) -> dict:
     '''
@@ -51,7 +52,7 @@ def group_data_by_feature(df: pd.DataFrame, feature: str) -> dict:
 ```
 <a name="3-split-by-submit-time"></a>
 
-## Split by Submit Time
+### Split by Submit Time
 ```python
 def split_by_submit_time(df: pd.DataFrame, submit_time: int or float) -> Tuple[pd.DataFrame, pd.DataFrame]:
     '''
@@ -77,7 +78,7 @@ def split_by_submit_time(df: pd.DataFrame, submit_time: int or float) -> Tuple[p
 ```
 <a name="4-select-time-window"></a>
 
-## Select Time Window
+### Select Time Window
 ```python
 def select_time_window(df: pd.DataFrame, start_time:int or float, end_time: int or float) -> pd.DataFrame:
     '''
@@ -100,7 +101,7 @@ def select_time_window(df: pd.DataFrame, start_time:int or float, end_time: int 
 ```
 <a name="5-get-recent-jobs"></a>
 
-## Get Recent Jobs
+### Get Recent Jobs
 ```python
 def get_recent_jobs(df: pd.DataFrame, days: int) -> pd.DataFrame:
     '''
@@ -116,7 +117,7 @@ def get_recent_jobs(df: pd.DataFrame, days: int) -> pd.DataFrame:
 ```
 <a name="6-normalize-columns"></a>
 
-## Normalize Columns
+### Normalize Columns
 ```python
 def normalize_columns(df: pd.DataFrame, columns: List[str], method: str = 'min_max') -> pd.DataFrame:
     '''
@@ -133,7 +134,7 @@ def normalize_columns(df: pd.DataFrame, columns: List[str], method: str = 'min_m
 ```
 <a name="7-get-similar-jobs"></a>
 
-## Get Similar Jobs
+### Get Similar Jobs
 ```python
 def get_similar_jobs(df: pd.DataFrame, job_id: int, similarity_threshold: float = 0.8) -> pd.DataFrame:
     '''
@@ -150,7 +151,7 @@ def get_similar_jobs(df: pd.DataFrame, job_id: int, similarity_threshold: float 
 ```
 <a name="8-train-test-split"></a>
 
-## Train Test Split
+### Train Test Split
 ```python
 def train_test_split(df: pd.DataFrame, split_time: int or float) -> Tuple[pd.DataFrame, pd.DataFrame]:
     '''
@@ -166,3 +167,5 @@ def train_test_split(df: pd.DataFrame, split_time: int or float) -> Tuple[pd.Dat
     where the value in the 'submit_time' column is less than or equal to the split_time, and the second one contains the rows where the value in the 'submit_time' column is greater than the split_time.
     '''
 ```
+
+[Back to top](#top)
