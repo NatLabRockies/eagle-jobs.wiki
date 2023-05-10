@@ -2,14 +2,14 @@
 
 This documentation provides a guide to using the following functions to optimize different aspects of a machine learning model:
 
-1. [Optimize Training Window](optimize_training_window)
-2. [Optimize Testing Window](#2-optimize-testing-window)
-3. [Optimize Numerical Features](#3-optimize-numerical-features)
-4. [Optimize Categorical Features](#4-optimize-categorical-features)
-5. [Average Runtime Algorithm](#5-average_runtime_algorithm)
-6. [Optimize Recent Jobs](#6-optimize_recent_jobs)
-7. [Similar Jobs Algorithm](#7-similar_jobs_algorithm)
-8. [Optimize Similar Jobs](#8-optimize_similar_jobs)
+1. [Optimize Training Window](#optimize_training_window)
+2. [Optimize Testing Window](#optimize_testing_window)
+3. [Optimize Numerical Features](#optimize_numerical_features)
+4. [Optimize Categorical Features](#optimize_categorical_features)
+5. [Average Runtime Algorithm](#average_runtime_algorithm)
+6. [Optimize Recent Jobs](#optimize_recent_jobs)
+7. [Similar Jobs Algorithm](#similar_jobs_algorithm)
+8. [Optimize Similar Jobs](#optimize_similar_jobs)
 
 ## Optimize Training Window
 
