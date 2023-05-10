@@ -2,6 +2,7 @@
 
 This documentation provides a guide to using the following functions to optimize different aspects of a machine learning model:
 
+## Table of Contents
 1. [Optimize Training Window](#optimize_training_window)
 2. [Optimize Testing Window](#optimize_testing_window)
 3. [Optimize Numerical Features](#optimize_numerical_features)
