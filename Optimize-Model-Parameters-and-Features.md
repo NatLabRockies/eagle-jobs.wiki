@@ -31,7 +31,8 @@ def optimize_training_window(df, split_times, model_type='XGBoost'):
     
     Returns:
     - tuple: A tuple containing two dictionaries, the first with the R2 score for each 
-      combination of split time and training window size, and the second with the corresponding RMSE values.
+      combination of split time and training window size, and the second with the corresponding
+      RMSE values.
     """
 ```
 <a name="optimize_testing_window"></a>
