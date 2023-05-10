@@ -138,7 +138,7 @@ def normalize_columns(df: pd.DataFrame, columns: List[str], method: str = "Stand
     Default is "StandardScaler".
     
     Returns:
-    - Tuple[pd.DataFrame, StandardScaler or MinMaxScaler]: Tuple of DataFrame with normalized columns and the scaler 
+    - Tuple[pd.DataFrame, StandardScaler, MinMaxScaler, or RobustScaler]: Tuple of DataFrame with normalized columns and the scaler 
     object used for normalization.
     '''
 ```
