@@ -23,10 +23,12 @@ def optimize_training_window(df, split_times, model_type='XGBoost'):
     Parameters:
     - df (pd.DataFrame): The input dataframe containing the data to be used for training and testing the model.
     - split_times (list): A list of split times to be used for splitting the data into training and testing sets.
-    - model_type (str, optional): The type of model to be used for training and evaluation. Supported values are 'XGBoost', 'NN', and 'TFIDF'. Defaults to 'XGBoost'.
+    - model_type (str, optional): The type of model to be used for training and evaluation. Supported values are 
+'XGBoost', 'NN', and 'TFIDF'. Defaults to 'XGBoost'.
     
     Returns:
-    - tuple: A tuple containing two dictionaries, the first with the R2 score for each combination of split time and training window size, and the second with the corresponding RMSE values.
+    - tuple: A tuple containing two dictionaries, the first with the R2 score for each combination of split time 
+and training window size, and the second with the corresponding RMSE values.
     """
 ```
 <a name="optimize_testing_window"></a>
