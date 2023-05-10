@@ -80,56 +80,66 @@ def split_by_submit_time(df: pd.DataFrame, submit_time: int or float) -> Tuple[p
 
 ### Select Time Window
 ```python
-def select_time_window(df: pd.DataFrame, start_time:int or float, end_time: int or float) -> pd.DataFrame:
+def select_time_window(df: pd.DataFrame, start_time: int or float, end_time: int or float) -> pd.DataFrame:
     '''
-    Select a time window from a pandas DataFrame.
-    
-    This function takes a pandas DataFrame and two integers as input parameters.
-    It returns a DataFrame with all rows where the value in the 'submit_time' column
-    is between the start_time and end_time (inclusive).
+    Select the rows in a pandas DataFrame where submit_time is between start_time and end_time.
     
     Parameters:
-    - df (pandas.DataFrame): The DataFrame to be filtered.
-    - start_time (int or float): The starting time of the time window. It is a float
-    if it has been normalized.
-    - end_time (int or float): The ending time of the time window. It is a float
-    if it has been normalized.
+    - df (pandas.DataFrame): The DataFrame where the rows need to be selected.
+    - start_time (int or float): The start time used to filter the DataFrame (# of seconds since UNIX Epoch time,
+    may be normalized).
+    - end_time (int or float): The end time used to filter the DataFrame (# of seconds since UNIX Epoch time, 
+    may be normalized).
     
     Returns:
-    - pandas.DataFrame: The filtered DataFrame containing rows within the specified time window.
+    - pandas.DataFrame: A DataFrame that contains only the rows where the value in the
+    'submit_time' column is greater than or equal to start_time and less than or equal to
+    end_time.
     '''
 ```
 <a name="5-get-recent-jobs"></a>
 
 ### Get Recent Jobs
 ```python
-def get_recent_jobs(df: pd.DataFrame, days: int) -> pd.DataFrame:
+def get_recent_jobs(df: pd.DataFrame, feature: str, feature_value: str, t: int or float, n: int) -> pd.DataFrame:
     '''
-    Retrieve jobs from a pandas DataFrame that were submitted within the last 'days' days.
+    Get the n most recent jobs for a pandas DataFrame, filtered by a feature, submitted before time t.
+    
+    This function takes a pandas DataFrame, a feature, a feature value, a time t, and a 
+    number of jobs n as input and returns the most recent n jobs from that feature, with the  
+    feature value, submitted before time t. For this function to work correctly, the DataFrame
+    must be sorted by submit time.
     
     Parameters:
-    - df (pandas.DataFrame): The DataFrame containing job data.
-    - days (int): The number of days to look back.
+    - df (pandas.DataFrame): The DataFrame containing the jobs.
+    - feature (str): The feature (user/account/group) we are filtering with.
+    - feature_value (str): The user/account/group whose recent jobs need to be selected.
+    - t (int or float): The time (# of seconds since UNIX epoch time) before which the jobs were submitted. It
+    is a flat if it has been normalized.
+    - n (int): The number f recent jobs that need to be selected.
     
     Returns:
-    - pandas.DataFrame: The filtered DataFrame containing jobs submitted within the specified number of days.
+    - pandas.DataFrame: A DataFrame that contains the most recent n jobs from the user,
+    submitted before time t.
     '''
 ```
 <a name="6-normalize-columns"></a>
 
 ### Normalize Columns
 ```python
-def normalize_columns(df: pd.DataFrame, columns: List[str], method: str = 'min_max') -> pd.DataFrame:
+def normalize_columns(df: pd.DataFrame, columns: List[str], method: str = "StandardScaler") -> Tuple[pd.DataFrame, StandardScaler, MinMaxScaler or RobustScaler]:
     '''
-    Normalize specified columns in a pandas DataFrame using a specified method.
+    Normalize a set of columns in a Pandas DataFrame using sklearn StandardScaler, MinMaxScaler, or RobustScaler.
     
     Parameters:
-    - df (pandas.DataFrame): The DataFrame containing the columns to be normalized.
-    - columns (List[str]): A list of column names to be normalized.
-    - method (str): The normalization method to be applied. Supported values are 'min_max' and 'z_score'. Defaults to 'min_max'.
+    - df (pd.DataFrame): The pandas DataFrame.
+    - columns (List[str]): List of columns to normalize.
+    - method (str): Method of normalization. Can be either "StandardScaler", "MinMaxScaler", or "RoobustScaler". 
+    Default is "StandardScaler".
     
     Returns:
-    - pandas.DataFrame: The DataFrame with the specified columns normalized.
+    - Tuple[pd.DataFrame, StandardScaler or MinMaxScaler]: Tuple of DataFrame with normalized columns and the scaler 
+    object used for normalization.
     '''
 ```
 <a name="7-get-similar-jobs"></a>
@@ -138,15 +148,24 @@ def normalize_columns(df: pd.DataFrame, columns: List[str], method: str = 'min_m
 ```python
 def get_similar_jobs(df: pd.DataFrame, job_id: int, similarity_threshold: float = 0.8) -> pd.DataFrame:
     '''
-    Retrieve jobs from a pandas DataFrame that are similar to a specified job based on a similarity threshold.
+    As compared to a specific job in a pandas DataFrame, retrieve the n most similar jobs.
+    
+    For best results, the features should be normalized. Results can be filtered by a feature value 
+    (e.g. for a single user). Features can be weighted to adjust their relative importance in the 
+    similarity calculation. The order of the returned jobs is indeterminate.
     
     Parameters:
-    - df (pandas.DataFrame): The DataFrame containing job data.
-    - job_id (int): The job ID to find similar jobs for.
-    - similarity_threshold (float): The similarity threshold to use for determining similar jobs. Defaults to 0.8.
+    - df (pd.DataFrame): The DataFrame containing all the jobs.
+    - job_index (int): The index of the job to compare with other jobs.
+    - features (List[str]): A list of the features to use in the similarity calculation.
+    - n (int): The number of similar jobs to return. Default is 1.
+    - weights (Optional[List[float]]): A list of weights to apply to each feature. Default is None.
+    - filter_feature (Optional[str]): The feature used to filter the results. Default is None.
+    - filter_feature_val (Optional[str]): The value of the filter feature. Default is None.
     
     Returns:
-    - pandas.DataFrame: The filtered DataFrame containing jobs similar to the specified job based on the similarity threshold.
+    - pd.DataFrame: A DataFrame containing the similarity scores between the specified job and
+    all other jobs in the DataFrame.
     '''
 ```
 <a name="8-train-test-split"></a>
@@ -155,7 +174,15 @@ def get_similar_jobs(df: pd.DataFrame, job_id: int, similarity_threshold: float 
 ```python
 def train_test_split(df: pd.DataFrame, split_time: int or float) -> Tuple[pd.DataFrame, pd.DataFrame]:
     '''
-    Split a pandas DataFrame into training and testing sets based on a split time.
+    Split a pandas DataFrame by a specific split time.
+    
+    This functioon takes a pandas DataFrame and a split time as input parameters.
+    It splits the DataFrame into two DataFrames, where one DataFrame has all rows
+    where the value in the 'end_time' column is less than or equal to the split time
+    and one DataFrame where the value in the 'submit_time' column is greater than
+    the split time. This simulates a real situation, where we can know the run time
+    of jobs that have already ended by the split time, and use this knowledge to
+    predict the runtime of jobs that are submitted after the split time.
     
     Parameters:
     - df (pandas.DataFrame): The DataFrame to be split.
@@ -163,8 +190,7 @@ def train_test_split(df: pd.DataFrame, split_time: int or float) -> Tuple[pd.Dat
     if it has been normalized.
     
     Returns:
-    - Tuple (pandas.DataFrame, pandas.DataFrame): A tuple of two DataFrames, where the first one contains the rows
-    where the value in the 'submit_time' column is less than or equal to the split_time, and the second one contains the rows where the value in the 'submit_time' column is greater than the split_time.
+    - Tuple (pandas.DataFrame, pandas.DataFrame): A tuple of the train and test dataframes
     '''
 ```
 
