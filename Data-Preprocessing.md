@@ -123,22 +123,5 @@ def onehot_with_other(df, columns, n_values):
     encoded column names generated after one-hot encoding.
     """
 ```
-### Helper function for onehot_with_other:
-
-```python
-def encode_other(column, instance, top_n):
-    """
-    A helper function for onehot_with_other. This function codes all instances not in the top n
-    instances as 'other'.
-    
-    Parameters:
-    - column (str): The name of the column being encoded
-    - instance (str): The name of the instance being checked
-    - top_n (List[str]): A list of the top n instances of the feature being encoded
-    
-    Returns:
-    - str: Either the instance name or the column name + '_other'
-    """
-```
 
 [Back to top](#top)
