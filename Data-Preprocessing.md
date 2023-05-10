@@ -140,3 +140,5 @@ def encode_other(column, instance, top_n):
     - str: Either the instance name or the column name + '_other'
     """
 ```
+
+[Back to top](#top)
