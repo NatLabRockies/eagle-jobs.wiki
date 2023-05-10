@@ -213,7 +213,7 @@ def optimize_similar_jobs(df, split_time, n_max):
       values as the corresponding r2 scores.
     - rmse_dict (dict): A dictionary with keys as the number of similar jobs and 
       values as the corresponding RMSE values.
-"""
+    """
 ```
 
 [Back to top](#top)
