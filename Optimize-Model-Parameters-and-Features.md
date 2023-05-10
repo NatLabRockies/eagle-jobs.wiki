@@ -70,10 +70,19 @@ def optimize_numerical_features(df, split_times, training_window, testing_window
 ```python
 def optimize_categorical_features(df, split_times, training_window, testing_window, numerical_features, encoding):
     """
-    Optimize the categorical features used in an XGBoost model by evaluating its performance on different combinations of categorical features and encoding techniques.
-    
+    Optimize the categorical features used in an XGBoost model by evaluating its performance on different combinations of numerical features.
+
     Parameters:
-    - df (pd.DataFrame): The input dataframe containing the data to be used
+    - df (pd.DataFrame): The input dataframe containing the data to be used for training and testing the model.
+    - split_times (list): A list of split times to be used for splitting the data into training and testing sets.
+    - training_window (int): The size of the training window to be used for training the model.
+    - testing_window (int): The size of the testing window to be used for testing the model.
+    - numerical_features (list): A list of numerical features to be included in the model.
+    - encoding (str): The encoding technique to be used for categorical features. Supported values are 'label', 'onehot', and 'target'.
+
+    Returns:
+    - tuple: A tuple containing two dictionaries, the first with the R2 score for each combination of split time, feature set, and encoding type, and the second with the corresponding RMSE values.
+    """
 ```
 
 <a name="average_runtime_algorithm"></a>
