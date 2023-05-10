@@ -11,9 +11,9 @@ This documentation provides a guide to using the following functions to optimize
 7. [Similar Jobs Algorithm](#similar_jobs_algorithm)
 8. [Optimize Similar Jobs](#optimize_similar_jobs)
 
-## Optimize Training Window
-
 <a name="optimize_training_window"></a>
+
+## Optimize Training Window
 
 ```python
 def optimize_training_window(df, split_times, model_type='XGBoost'):
